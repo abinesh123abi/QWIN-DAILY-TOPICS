@@ -1,0 +1,26 @@
+.parent-list{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.card{
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 10px;
+    border: 1px solid black;
+    margin: 10px;
+    background-color: beige;
+    padding: 10px;
+}
+img{
+    width: 300px;
+
+
+
+}
+p{
+    font-weight: bold;
+    text-align: justify;
+}

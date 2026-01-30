@@ -1,0 +1,59 @@
+.active {
+  color: red;
+  font-weight: bold;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 15px 0;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 1rem;
+  color: #444;
+  font-weight: 500;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s;
+}
+
+/* Hover effect */
+nav a:hover {
+  color: #667eea;
+}
+
+/* Active link */
+.active {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Underline animation */
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #667eea;
+  transition: width 0.3s;
+}
+
+nav a:hover::after,
+.active::after {
+  width: 100%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

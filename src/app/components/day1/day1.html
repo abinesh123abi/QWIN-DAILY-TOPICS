@@ -1,0 +1,48 @@
+<h1>Using Interpolation</h1>
+<hr />
+
+<h2>{{ user.name }}</h2>
+<h3>{{ user.id }}</h3>
+<h3>{{ user.place }}</h3>
+
+<hr />
+<h1>Using for loop with Pagination</h1>
+<hr />
+
+<div class="parent-list">
+  @for (user of paginatedPersons; track user.id) {
+    <div class="card">
+      <img
+        [src]="user.image || 'https://picsum.photos/120'"
+        alt="{{ user.name }}"
+      />
+      <h3>{{ user.name }}</h3>
+      <p>{{ user.place }}</p>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur
+        vel commodi.
+      </p>
+    </div>
+  }
+</div>
+
+<!-- Pagination Buttons -->
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">
+    Prev
+  </button>
+
+  @for (page of [].constructor(totalPages); let i = $index; track i) {
+    <button
+      (click)="goToPage(i + 1)"
+      [class.active]="currentPage === i + 1"
+    >
+      {{ i + 1 }}
+    </button>
+  }
+
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+    Next
+  </button>
+</div>
+
